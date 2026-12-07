@@ -1,0 +1,15 @@
+@baseUrl = http://127.0.0.1:5080
+@serviceKey = <service-key>
+
+### Convert one DOCX to an untrusted HTML draft (place example.docx alongside this file)
+POST {{baseUrl}}/api/documents/word-import
+X-DocGen-Service-Key: {{serviceKey}}
+Accept: application/json
+Content-Type: multipart/form-data; boundary=WordImportBoundary
+
+--WordImportBoundary
+Content-Disposition: form-data; name="file"; filename="example.docx"
+Content-Type: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+
+< .\example.docx
+--WordImportBoundary--

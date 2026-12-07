@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="sr-Latn-RS">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ model.report_title | html.escape }}</title>
+  <style>
+    @page {
+      size: A4 landscape;
+      margin: 11mm 10mm 12mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: #17212b;
+      font: 8pt/1.3 Arial, sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .letterhead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #183b56;
+      padding-bottom: 4mm;
+      margin-bottom: 4mm;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 4mm;
+    }
+
+    .brand img {
+      width: 30mm;
+      height: 13mm;
+    }
+
+    .brand-name {
+      color: #183b56;
+      font-size: 13pt;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0;
+      color: #183b56;
+      font-size: 17pt;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: 1.2fr 1.3fr 1fr;
+      gap: 2mm 6mm;
+      margin-bottom: 4mm;
+      padding: 2.5mm 3mm;
+      background: #f0f4f7;
+      border: 1px solid #d5dfe6;
+    }
+
+    .filters strong {
+      color: #183b56;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 7pt;
+    }
+
+    thead {
+      display: table-header-group;
+    }
+
+    th {
+      background: #183b56;
+      color: #fff;
+      text-align: left;
+      font-weight: 700;
+    }
+
+    th, td {
+      border: 1px solid #aebbc5;
+      padding: 1.5mm 1.2mm;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+    }
+
+    tbody tr {
+      break-inside: avoid;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f5f8fa;
+    }
+
+    .number {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    th.number {
+      white-space: normal;
+    }
+
+    .empty {
+      padding: 7mm;
+      color: #536575;
+      text-align: center;
+      font-size: 10pt;
+    }
+
+    .totals {
+      margin-top: 5mm;
+      break-inside: avoid;
+    }
+
+    .totals h2 {
+      margin: 0 0 2mm;
+      color: #183b56;
+      font-size: 11pt;
+    }
+
+    .totals table {
+      font-size: 7.5pt;
+    }
+
+    .totals th {
+      background: #315a75;
+    }
+
+    .totals tbody tr {
+      background: #eaf0f4;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header class="letterhead">
+    <div class="brand">
+      <img src="{{ asset_url_prefix }}atm-logo.svg" alt="ATM">
+      <div class="brand-name">ATM INDUSTRIJA</div>
+    </div>
+    <h1>{{ model.report_title | html.escape }}</h1>
+  </header>
+
+  <section class="filters" aria-label="Primenjeni filteri">
+    <div><strong>Kupac:</strong>
+      {{ if model.filters.customer }}{{ model.filters.customer | html.escape }}{{ else }}Svi kupci{{ end }}
+    </div>
+    <div><strong>Traženi rok isporuke:</strong>
+      {{ model.filters.requested_delivery_date_range_text | html.escape }}
+    </div>
+    <div><strong>Preostala količina:</strong>
+      {{ if model.filters.remaining_quantity_description }}{{ model.filters.remaining_quantity_description | html.escape }}{{ else }}Bez filtera{{ end }}
+    </div>
+  </section>
+
+  <table aria-label="Realizacija porudžbina kupaca">
+    <colgroup>
+      <col style="width: 10%">
+      <col style="width: 13%">
+      <col style="width: 8%">
+      <col style="width: 19%">
+      <col style="width: 8%">
+      <col style="width: 5%">
+      <col style="width: 8%">
+      <col style="width: 8%">
+      <col style="width: 6%">
+      <col style="width: 8%">
+      <col style="width: 7%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>Broj porudžbine</th>
+        <th>Kupac</th>
+        <th>Šifra artikla</th>
+        <th>Naziv artikla</th>
+        <th>Traženi rok</th>
+        <th>JM</th>
+        <th class="number">Naručeno</th>
+        <th class="number">Evidentirana otprema</th>
+        <th class="number">Povrat</th>
+        <th class="number">Neto isporučeno</th>
+        <th class="number">Preostalo</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{ if model.rows.size == 0 }}
+      <tr><td class="empty" colspan="11">Nema stavki za izabrane filtere</td></tr>
+      {{ else }}
+      {{ for row in model.rows }}
+      <tr>
+        <td>{{ row.order_number | html.escape }}</td>
+        <td>{{ row.customer | html.escape }}</td>
+        <td>{{ row.item_code | html.escape }}</td>
+        <td>{{ row.item_name | html.escape }}</td>
+        <td>{{ row.requested_delivery_date_text | html.escape }}</td>
+        <td>{{ row.unit_of_measure | html.escape }}</td>
+        <td class="number">{{ row.ordered_quantity_text | html.escape }}</td>
+        <td class="number">{{ row.recorded_shipment_quantity_text | html.escape }}</td>
+        <td class="number">{{ row.return_quantity_text | html.escape }}</td>
+        <td class="number">{{ row.net_delivered_quantity_text | html.escape }}</td>
+        <td class="number">{{ row.remaining_to_deliver_quantity_text | html.escape }}</td>
+      </tr>
+      {{ end }}
+      {{ end }}
+    </tbody>
+  </table>
+
+  <section class="totals" aria-label="Zbirovi po jedinici mere">
+    <h2>Zbirovi po jedinici mere</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>JM</th>
+          <th class="number">Naručeno</th>
+          <th class="number">Evidentirana otprema</th>
+          <th class="number">Povrat</th>
+          <th class="number">Neto isporučeno</th>
+          <th class="number">Preostalo</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{ for total in model.totals }}
+        <tr>
+          <td>{{ total.unit_of_measure | html.escape }}</td>
+          <td class="number">{{ total.ordered_quantity_text | html.escape }}</td>
+          <td class="number">{{ total.recorded_shipment_quantity_text | html.escape }}</td>
+          <td class="number">{{ total.return_quantity_text | html.escape }}</td>
+          <td class="number">{{ total.net_delivered_quantity_text | html.escape }}</td>
+          <td class="number">{{ total.remaining_to_deliver_quantity_text | html.escape }}</td>
+        </tr>
+        {{ end }}
+      </tbody>
+    </table>
+  </section>
+</body>
+</html>

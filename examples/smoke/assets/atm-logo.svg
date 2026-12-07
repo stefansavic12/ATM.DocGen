@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="150" viewBox="0 0 340 150" role="img" aria-labelledby="title">
+  <title id="title">ATM probni znak</title>
+  <rect width="340" height="150" rx="14" fill="#183b56"/>
+  <path d="M37 108 77 35h23l40 73h-26l-8-16H70l-8 16H37Zm43-35h17l-9-18-8 18Z" fill="#fff"/>
+  <path d="M147 55h68v20h-23v33h-22V75h-23V55Zm78 0h24l21 32 21-32h24v53h-22V84l-18 25h-11l-17-25v24h-22V55Z" fill="#fff"/>
+</svg>

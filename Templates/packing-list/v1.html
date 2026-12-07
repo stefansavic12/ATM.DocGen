@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="sr-Latn-RS">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ model.header.document_number | html.escape }} — Packing list</title>
+  <style>
+    @page {
+      size: A4 landscape;
+      margin: 12mm 13mm 14mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: #17212b;
+      font: 9pt/1.35 Arial, sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .letterhead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #183b56;
+      padding-bottom: 5mm;
+      margin-bottom: 5mm;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 5mm;
+    }
+
+    .brand img {
+      width: 34mm;
+      height: 15mm;
+    }
+
+    .brand-name {
+      color: #183b56;
+      font-size: 15pt;
+      font-weight: 700;
+      letter-spacing: .4px;
+    }
+
+    .brand-note {
+      color: #536575;
+      font-size: 8pt;
+    }
+
+    .document-title {
+      margin: 0 0 3mm;
+      color: #183b56;
+      font-size: 20pt;
+      letter-spacing: .5px;
+    }
+
+    .metadata {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 2mm 8mm;
+      margin-bottom: 5mm;
+      padding: 3mm;
+      background: #f0f4f7;
+      border: 1px solid #d5dfe6;
+    }
+
+    .metadata strong {
+      color: #183b56;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 7.5pt;
+      break-after: avoid;
+    }
+
+    col.pallet { width: 8%; }
+    col.line { width: 5%; }
+    col.code { width: 11%; }
+    col.description { width: 34%; }
+    col.quantity { width: 9%; }
+    col.unit { width: 6%; }
+    col.lot { width: 11%; }
+    col.weight { width: 8%; }
+
+    thead {
+      display: table-header-group;
+    }
+
+    th {
+      background: #183b56;
+      color: #fff;
+      text-align: left;
+      font-weight: 700;
+    }
+
+    th, td {
+      border: 1px solid #aebbc5;
+      padding: 1.7mm 1.5mm;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+    }
+
+    tbody tr {
+      break-inside: avoid;
+    }
+
+    tbody tr:nth-child(even), tbody tr.alternate-row {
+      background: #f5f8fa;
+    }
+
+    .last-row td {
+      border-top: 2px solid #d18b16;
+      background: #fff3d8;
+      font-weight: 700;
+    }
+
+    .final-group {
+      break-inside: avoid;
+    }
+
+    tbody tr.summary-row {
+      background: transparent;
+    }
+
+    .summary-row > td {
+      border: 0;
+      padding: 0;
+    }
+
+    .summary {
+      break-inside: avoid;
+      margin-top: 5mm;
+      padding: 4mm;
+      border: 1.5px solid #183b56;
+    }
+
+    .summary h2 {
+      margin: 0 0 3mm;
+      color: #183b56;
+      font-size: 11pt;
+    }
+
+    .totals {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4mm;
+    }
+
+    .total {
+      padding: 2mm;
+      background: #f0f4f7;
+    }
+
+    .total strong {
+      display: block;
+      margin-top: 1mm;
+      color: #183b56;
+      font-size: 11pt;
+    }
+
+    .signatures {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18mm;
+      margin-top: 10mm;
+    }
+
+    .signature {
+      padding-top: 2mm;
+      border-top: 1px solid #536575;
+      color: #536575;
+      text-align: center;
+    }
+
+    .disclaimer {
+      margin-top: 3mm;
+      color: #536575;
+      font-size: 7pt;
+    }
+  </style>
+</head>
+<body>
+  <header class="letterhead">
+    <div class="brand">
+      <img src="{{ asset_url_prefix }}atm-logo.svg" alt="ATM">
+      <div>
+        <div class="brand-name">ATM INDUSTRIJA</div>
+        <div class="brand-note">Probni dokument za lokalnu proveru štampe</div>
+      </div>
+    </div>
+    <div><strong>Otpremnica / Packing list</strong></div>
+  </header>
+
+  <main>
+    <h1 class="document-title">PAKING LISTA</h1>
+    <section class="metadata" aria-label="Podaci o otpremi">
+      <div><strong>Broj dokumenta:</strong> {{ model.header.document_number | html.escape }}</div>
+      <div><strong>Datum:</strong> {{ model.header.document_date_text | html.escape }}</div>
+      <div><strong>Radni nalog:</strong> {{ model.header.work_order | html.escape }}</div>
+      <div><strong>Pošiljalac:</strong> {{ model.header.sender | html.escape }}</div>
+      <div><strong>Primalac:</strong> {{ model.header.recipient | html.escape }}</div>
+      <div><strong>Mesto isporuke:</strong> {{ model.header.delivery_location | html.escape }}</div>
+    </section>
+
+    <table aria-label="Stavke pakovanja po paletama">
+      <colgroup>
+        <col class="pallet"><col class="line"><col class="code">
+        <col class="description"><col class="quantity"><col class="unit">
+        <col class="lot"><col class="weight"><col class="weight">
+      </colgroup>
+      <thead>
+        <tr>
+          <th>Paleta</th>
+          <th>Red</th>
+          <th>Šifra</th>
+          <th>Naziv artikla</th>
+          <th>Količina</th>
+          <th>JM</th>
+          <th>LOT</th>
+          <th>Neto kg</th>
+          <th>Bruto kg</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{ for item in model.pallet_rows }}
+        {{ if for.last }}
+      </tbody>
+      <tbody class="final-group">
+        {{ end }}
+        <tr{{ if item.is_last_row }} class="last-row"{{ else if for.last && for.index % 2 == 1 }} class="alternate-row"{{ end }}>
+          <td>{{ item.pallet_code | html.escape }}</td>
+          <td>{{ item.line_number | html.escape }}</td>
+          <td>{{ item.item_code | html.escape }}</td>
+          <td>{{ item.item_description | html.escape }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>{{ item.unit | html.escape }}</td>
+          <td>{{ item.lot | html.escape }}</td>
+          <td>{{ item.net_weight_text }}</td>
+          <td>{{ item.gross_weight_text }}</td>
+        </tr>
+        {{ if for.last }}
+        <tr class="summary-row">
+          <td colspan="9">
+            <section class="summary" aria-label="Završni blok pakovanja">
+              <h2>ZAVRŠNI BLOK PAKOVANJA</h2>
+              <div class="totals">
+                <div class="total">Ukupno paleta<strong>{{ model.packaging.pallet_count }}</strong></div>
+                <div class="total">Ukupno stavki<strong>{{ model.packaging.item_count }}</strong></div>
+                <div class="total">{{ model.packaging.description | html.escape }}<strong>{{ model.weights.net_weight_text }} kg neto</strong></div>
+                <div class="total">Ukupna bruto težina<strong>{{ model.weights.gross_weight_text }} kg</strong></div>
+              </div>
+              <div class="signatures">
+                <div class="signature">Spakovao / datum</div>
+                <div class="signature">Kontrolisao / datum</div>
+              </div>
+              <div class="disclaimer">Svi podaci u ovom dokumentu su sintetički i služe isključivo za lokalnu probu renderovanja.</div>
+            </section>
+          </td>
+        </tr>
+        {{ end }}
+        {{ end }}
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

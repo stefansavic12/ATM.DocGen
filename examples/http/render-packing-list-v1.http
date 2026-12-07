@@ -1,0 +1,46 @@
+@baseUrl = http://127.0.0.1:5080
+@serviceKey = <service-key>
+
+### Render packing-list/v1 as PDF
+POST {{baseUrl}}/api/documents/render
+X-DocGen-Service-Key: {{serviceKey}}
+Content-Type: application/json
+
+{
+  "templateId": "packing-list",
+  "templateVersion": "v1",
+  "locale": "sr-Latn-RS",
+  "data": {
+    "header": {
+      "documentNumber": "PL-DEMO-2026-0042",
+      "documentDate": "2026-12-05",
+      "workOrder": "WO-DEMO-7318",
+      "sender": "ATM Industrija — probni pogon",
+      "recipient": "Test kupac d.o.o., Novi Sad",
+      "deliveryLocation": "Bulevar Evrope 42, Novi Sad"
+    },
+    "palletRows": [
+      {
+        "palletCode": "PAL-001",
+        "lineNumber": "01",
+        "itemCode": "ATM-41001",
+        "itemDescription": "Nosač prednjeg sklopa, pocinkovani čelik A&B",
+        "quantity": 120,
+        "unit": "kom",
+        "lot": "LOT-26-1201",
+        "netWeightKg": 84.0,
+        "grossWeightKg": 91.2,
+        "isLastRow": true
+      }
+    ],
+    "packaging": {
+      "palletCount": 1,
+      "itemCount": 1,
+      "description": "1 drvena paleta"
+    },
+    "weights": {
+      "netWeightKg": 84.0,
+      "grossWeightKg": 91.2
+    }
+  }
+}

@@ -1,0 +1,20 @@
+@baseUrl = http://127.0.0.1:5080
+@serviceKey = <service-key>
+@documentType = packing-list
+@archiveId = 11111111-2222-4333-8444-555555555555
+
+### Archive an already generated PDF (place sample.pdf alongside this file)
+POST {{baseUrl}}/api/documents/archive/{{documentType}}/{{archiveId}}
+X-DocGen-Service-Key: {{serviceKey}}
+Content-Type: application/pdf
+
+< .\sample.pdf
+
+### Read the archived PDF
+GET {{baseUrl}}/api/documents/archive/{{documentType}}/{{archiveId}}
+X-DocGen-Service-Key: {{serviceKey}}
+Accept: application/pdf
+
+### Missing archive record
+GET {{baseUrl}}/api/documents/archive/{{documentType}}/aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee
+X-DocGen-Service-Key: {{serviceKey}}

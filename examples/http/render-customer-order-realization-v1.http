@@ -1,0 +1,81 @@
+@baseUrl = http://127.0.0.1:5080
+@serviceKey = <service-key>
+
+### Render customer-order-realization/v1 as PDF
+POST {{baseUrl}}/api/documents/render
+X-DocGen-Service-Key: {{serviceKey}}
+Content-Type: application/json
+
+{
+  "templateId": "customer-order-realization",
+  "templateVersion": "v1",
+  "locale": "sr-Latn-RS",
+  "data": {
+    "reportTitle": "Realizacija porudžbina kupaca",
+    "filters": {
+      "customer": "Kupac & Partner d.o.o.",
+      "requestedDeliveryDateFrom": "2026-12-01",
+      "requestedDeliveryDateTo": "2026-12-31",
+      "remainingQuantityDescription": "veće od 0"
+    },
+    "rows": [
+      {
+        "orderNumber": "PO-2026-0101",
+        "customer": "Kupac & Partner d.o.o.",
+        "itemCode": "ATM-100",
+        "itemName": "Nosač A&B",
+        "requestedDeliveryDate": "2026-12-10",
+        "unitOfMeasure": "kom",
+        "orderedQuantity": 100,
+        "recordedShipmentQuantity": 40,
+        "returnQuantity": 2,
+        "netDeliveredQuantity": 38,
+        "remainingToDeliverQuantity": 62
+      },
+      {
+        "orderNumber": "PO-2026-0102",
+        "customer": "Kupac & Partner d.o.o.",
+        "itemCode": "ATM-200",
+        "itemName": "Podloška",
+        "requestedDeliveryDate": "2026-12-18",
+        "unitOfMeasure": "kom",
+        "orderedQuantity": 50,
+        "recordedShipmentQuantity": 15,
+        "returnQuantity": 1,
+        "netDeliveredQuantity": 14,
+        "remainingToDeliverQuantity": 36
+      },
+      {
+        "orderNumber": "PO-2026-LAST",
+        "customer": "Kupac & Partner d.o.o.",
+        "itemCode": "ATM-LAST",
+        "itemName": "Završna kontrolna stavka",
+        "requestedDeliveryDate": "2026-12-29",
+        "unitOfMeasure": "kg",
+        "orderedQuantity": 12.5,
+        "recordedShipmentQuantity": 3.5,
+        "returnQuantity": 0.5,
+        "netDeliveredQuantity": 3,
+        "remainingToDeliverQuantity": 9.5
+      }
+    ],
+    "totals": [
+      {
+        "unitOfMeasure": "kom",
+        "orderedQuantity": 150,
+        "recordedShipmentQuantity": 55,
+        "returnQuantity": 3,
+        "netDeliveredQuantity": 52,
+        "remainingToDeliverQuantity": 98
+      },
+      {
+        "unitOfMeasure": "kg",
+        "orderedQuantity": 12.5,
+        "recordedShipmentQuantity": 3.5,
+        "returnQuantity": 0.5,
+        "netDeliveredQuantity": 3,
+        "remainingToDeliverQuantity": 9.5
+      }
+    ]
+  }
+}

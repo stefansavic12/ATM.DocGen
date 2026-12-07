@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Probna paking lista</title>
+  <style>
+    @page {
+      size: A4 landscape;
+      margin: 12mm 13mm 14mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: #17212b;
+      font: 9pt/1.35 Arial, sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .letterhead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #183b56;
+      padding-bottom: 5mm;
+      margin-bottom: 5mm;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 5mm;
+    }
+
+    .brand img {
+      width: 34mm;
+      height: 15mm;
+    }
+
+    .brand-name {
+      color: #183b56;
+      font-size: 15pt;
+      font-weight: 700;
+      letter-spacing: .4px;
+    }
+
+    .brand-note {
+      color: #536575;
+      font-size: 8pt;
+    }
+
+    .document-title {
+      margin: 0 0 3mm;
+      color: #183b56;
+      font-size: 20pt;
+      letter-spacing: .5px;
+    }
+
+    .metadata {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 2mm 8mm;
+      margin-bottom: 5mm;
+      padding: 3mm;
+      background: #f0f4f7;
+      border: 1px solid #d5dfe6;
+    }
+
+    .metadata strong {
+      color: #183b56;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 7.5pt;
+    }
+
+    col.pallet { width: 8%; }
+    col.line { width: 5%; }
+    col.code { width: 11%; }
+    col.description { width: 34%; }
+    col.quantity { width: 9%; }
+    col.unit { width: 6%; }
+    col.lot { width: 11%; }
+    col.weight { width: 8%; }
+
+    thead {
+      display: table-header-group;
+    }
+
+    th {
+      background: #183b56;
+      color: #fff;
+      text-align: left;
+      font-weight: 700;
+    }
+
+    th, td {
+      border: 1px solid #aebbc5;
+      padding: 1.7mm 1.5mm;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+    }
+
+    tbody tr {
+      break-inside: avoid;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f5f8fa;
+    }
+
+    .last-row td {
+      border-top: 2px solid #d18b16;
+      background: #fff3d8;
+      font-weight: 700;
+    }
+
+    .summary {
+      break-inside: avoid;
+      margin-top: 5mm;
+      padding: 4mm;
+      border: 1.5px solid #183b56;
+    }
+
+    .summary h2 {
+      margin: 0 0 3mm;
+      color: #183b56;
+      font-size: 11pt;
+    }
+
+    .totals {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4mm;
+    }
+
+    .total {
+      padding: 2mm;
+      background: #f0f4f7;
+    }
+
+    .total strong {
+      display: block;
+      margin-top: 1mm;
+      color: #183b56;
+      font-size: 11pt;
+    }
+
+    .signatures {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18mm;
+      margin-top: 10mm;
+    }
+
+    .signature {
+      padding-top: 2mm;
+      border-top: 1px solid #536575;
+      color: #536575;
+      text-align: center;
+    }
+
+    .disclaimer {
+      margin-top: 3mm;
+      color: #536575;
+      font-size: 7pt;
+    }
+  </style>
+</head>
+<body>
+  <header class="letterhead">
+    <div class="brand">
+      <img src="assets/atm-logo.svg" alt="ATM">
+      <div>
+        <div class="brand-name">ATM INDUSTRIJA</div>
+        <div class="brand-note">Probni dokument za lokalnu proveru štampe</div>
+      </div>
+    </div>
+    <div><strong>Otpremnica / Packing list</strong></div>
+  </header>
+
+  <main>
+    <h1 class="document-title">PAKING LISTA</h1>
+    <section class="metadata" aria-label="Podaci o otpremi">
+      <div><strong>Broj dokumenta:</strong> PL-DEMO-2026-0042</div>
+      <div><strong>Datum:</strong> 05.12.2026.</div>
+      <div><strong>Radni nalog:</strong> WO-DEMO-7318</div>
+      <div><strong>Pošiljalac:</strong> ATM Industrija — probni pogon</div>
+      <div><strong>Primalac:</strong> Test kupac d.o.o., Novi Sad</div>
+      <div><strong>Mesto isporuke:</strong> Bulevar Evrope 42, Novi Sad</div>
+    </section>
+
+    <table aria-label="Stavke pakovanja po paletama">
+      <colgroup>
+        <col class="pallet"><col class="line"><col class="code">
+        <col class="description"><col class="quantity"><col class="unit">
+        <col class="lot"><col class="weight"><col class="weight">
+      </colgroup>
+      <thead>
+        <tr>
+          <th>Paleta</th>
+          <th>Red</th>
+          <th>Šifra</th>
+          <th>Naziv artikla</th>
+          <th>Količina</th>
+          <th>JM</th>
+          <th>LOT</th>
+          <th>Neto kg</th>
+          <th>Bruto kg</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>PAL-001</td><td>01</td><td>ATM-41001</td><td>Nosač prednjeg sklopa, pocinkovani čelik</td><td>120</td><td>kom</td><td>LOT-26-1201</td><td>84,00</td><td>91,20</td></tr>
+        <tr><td>PAL-001</td><td>02</td><td>ATM-41002</td><td>Bočni držač sa zaštitnim premazom</td><td>80</td><td>kom</td><td>LOT-26-1202</td><td>36,80</td><td>41,60</td></tr>
+        <tr><td>PAL-001</td><td>03</td><td>ATM-41003</td><td>Komplet montažnih vijaka M8</td><td>240</td><td>kom</td><td>LOT-26-1203</td><td>12,00</td><td>14,40</td></tr>
+        <tr><td>PAL-001</td><td>04</td><td>ATM-41004</td><td>Poklopac kućišta, leva strana</td><td>60</td><td>kom</td><td>LOT-26-1204</td><td>27,00</td><td>31,20</td></tr>
+        <tr><td>PAL-002</td><td>05</td><td>ATM-42001</td><td>Poklopac kućišta, desna strana</td><td>60</td><td>kom</td><td>LOT-26-1211</td><td>27,60</td><td>31,80</td></tr>
+        <tr><td>PAL-002</td><td>06</td><td>ATM-42002</td><td>Ojačanje zadnjeg panela</td><td>100</td><td>kom</td><td>LOT-26-1212</td><td>55,00</td><td>60,00</td></tr>
+        <tr><td>PAL-002</td><td>07</td><td>ATM-42003</td><td>Distancer, aluminijumski</td><td>300</td><td>kom</td><td>LOT-26-1213</td><td>18,00</td><td>21,00</td></tr>
+        <tr><td>PAL-002</td><td>08</td><td>ATM-42004</td><td>Pokretni zglob sa čaurom</td><td>72</td><td>kom</td><td>LOT-26-1214</td><td>43,20</td><td>48,24</td></tr>
+        <tr><td>PAL-003</td><td>09</td><td>ATM-43001</td><td>Prednji nosač kablovskog kanala</td><td>96</td><td>kom</td><td>LOT-26-1221</td><td>38,40</td><td>43,20</td></tr>
+        <tr><td>PAL-003</td><td>10</td><td>ATM-43002</td><td>Set podloški i osigurača</td><td>480</td><td>kom</td><td>LOT-26-1222</td><td>9,60</td><td>12,00</td></tr>
+        <tr><td>PAL-003</td><td>11</td><td>ATM-43003</td><td>Kućište senzora, crni premaz</td><td>48</td><td>kom</td><td>LOT-26-1223</td><td>31,20</td><td>35,04</td></tr>
+        <tr><td>PAL-003</td><td>12</td><td>ATM-43004</td><td>Čelična prečka sa dve tačke oslonca</td><td>80</td><td>kom</td><td>LOT-26-1224</td><td>64,00</td><td>70,40</td></tr>
+        <tr><td>PAL-004</td><td>13</td><td>ATM-44001</td><td>Poklopac zaštitne kutije</td><td>90</td><td>kom</td><td>LOT-26-1231</td><td>40,50</td><td>45,90</td></tr>
+        <tr><td>PAL-004</td><td>14</td><td>ATM-44002</td><td>Profil nosača, rezan na meru</td><td>64</td><td>kom</td><td>LOT-26-1232</td><td>57,60</td><td>64,00</td></tr>
+        <tr><td>PAL-004</td><td>15</td><td>ATM-44003</td><td>Komplet spojnih elemenata</td><td>160</td><td>kom</td><td>LOT-26-1233</td><td>16,00</td><td>19,20</td></tr>
+        <tr><td>PAL-004</td><td>16</td><td>ATM-44004</td><td>Nosač kablova sa kopčama</td><td>80</td><td>kom</td><td>LOT-26-1234</td><td>24,00</td><td>28,00</td></tr>
+        <tr><td>PAL-005</td><td>17</td><td>ATM-45001</td><td>Ugaoni lim za ojačanje konstrukcije</td><td>128</td><td>kom</td><td>LOT-26-1241</td><td>44,80</td><td>50,56</td></tr>
+        <tr><td>PAL-005</td><td>18</td><td>ATM-45002</td><td>Obujmica, nerđajući čelik</td><td>100</td><td>kom</td><td>LOT-26-1242</td><td>22,00</td><td>25,00</td></tr>
+        <tr><td>PAL-005</td><td>19</td><td>ATM-45003</td><td>Zaštitna kapica za navoj M10</td><td>200</td><td>kom</td><td>LOT-26-1243</td><td>8,00</td><td>10,40</td></tr>
+        <tr><td>PAL-005</td><td>20</td><td>ATM-45004</td><td>Poprečna veza, završno brušena</td><td>56</td><td>kom</td><td>LOT-26-1244</td><td>39,20</td><td>44,80</td></tr>
+        <tr><td>PAL-006</td><td>21</td><td>ATM-46001</td><td>Nosač upravljačke jedinice</td><td>40</td><td>kom</td><td>LOT-26-1251</td><td>28,00</td><td>32,00</td></tr>
+        <tr><td>PAL-006</td><td>22</td><td>ATM-46002</td><td>Zaštitna rešetka, fina perforacija</td><td>32</td><td>kom</td><td>LOT-26-1252</td><td>35,20</td><td>40,00</td></tr>
+        <tr><td>PAL-006</td><td>23</td><td>ATM-46003</td><td>Komplet završnih čepova i oznaka</td><td>64</td><td>kom</td><td>LOT-26-1253</td><td>12,80</td><td>15,36</td></tr>
+        <tr class="last-row"><td>PAL-006</td><td>24</td><td>DEMO-END</td><td>KRAJ PROBNE LISTE — POSLEDNJI RED (č, ć, š, ž, đ)</td><td>1</td><td>kom</td><td>LOT-DEMO-END</td><td>1,00</td><td>1,40</td></tr>
+      </tbody>
+    </table>
+
+    <section class="summary" aria-label="Završni blok pakovanja">
+      <h2>ZAVRŠNI BLOK PAKOVANJA</h2>
+      <div class="totals">
+        <div class="total">Ukupno paleta<strong>6</strong></div>
+        <div class="total">Ukupno stavki<strong>24</strong></div>
+        <div class="total">Ukupna neto težina<strong>775,90 kg</strong></div>
+        <div class="total">Ukupna bruto težina<strong>876,70 kg</strong></div>
+      </div>
+      <div class="signatures">
+        <div class="signature">Spakovao / datum</div>
+        <div class="signature">Kontrolisao / datum</div>
+      </div>
+      <div class="disclaimer">Svi podaci u ovom dokumentu su sintetički i služe isključivo za lokalnu probu renderovanja.</div>
+    </section>
+  </main>
+</body>
+</html>
